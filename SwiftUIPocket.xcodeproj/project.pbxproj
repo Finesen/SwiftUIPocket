@@ -1,0 +1,148 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		100000000000000000000006 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 100000000000000000000001;
+			buildPhases = (100000000000000000000002, 100000000000000000000003, 100000000000000000000004, );
+			buildRules = ();
+			dependencies = ();
+			name = SwiftUIPocket;
+			productName = SwiftUIPocket;
+			productReference = 100000000000000000000005;
+			productType = "com.apple.product-type.application";
+		};
+		100000000000000000000010 = {
+			isa = PBXProject;
+			attributes = { LastUpgradeCheck = 1600; };
+			buildConfigurationList = 100000000000000000000007;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base, "zh-Hans", );
+			mainGroup = 100000000000000000000008;
+			productRefGroup = 100000000000000000000009;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (100000000000000000000006, );
+		};
+		100000000000000000000008 = {
+			isa = PBXGroup;
+			children = (100000000000000000000011, 100000000000000000000009, ); sourceTree = "<group>";
+		};
+		100000000000000000000011 = {
+			isa = PBXGroup;
+			children = (100000000000000000000012, 100000000000000000000013, ); path = App; sourceTree = "<group>";
+		};
+		100000000000000000000009 = {
+			isa = PBXGroup;
+			children = (100000000000000000000005, ); name = Products; sourceTree = "<group>";
+		};
+		100000000000000000000005 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application; includeInIndex = 0; path = SwiftUIPocket.app; sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		100000000000000000000012 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift; path = SwiftUIPocketApp.swift; sourceTree = "<group>";
+		};
+		100000000000000000000014 = {
+			isa = PBXBuildFile;
+			fileRef = 100000000000000000000012;
+		};
+		100000000000000000000013 = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>";
+		};
+		100000000000000000000015 = {
+			isa = PBXBuildFile;
+			fileRef = 100000000000000000000013;
+		};
+		100000000000000000000002 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647; files = (100000000000000000000014, ); runOnlyForDeploymentPostprocessing = 0;
+		};
+		100000000000000000000003 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;
+		};
+		100000000000000000000004 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647; files = (100000000000000000000015, ); runOnlyForDeploymentPostprocessing = 0;
+		};
+		100000000000000000000007 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (100000000000000000000016, 100000000000000000000017, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;
+		};
+		100000000000000000000016 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SDKROOT = iphoneos;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				CLANG_ENABLE_MODULES = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+			};
+			name = Debug;
+		};
+		100000000000000000000017 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SDKROOT = iphoneos;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				CLANG_ENABLE_MODULES = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+			};
+			name = Release;
+		};
+		100000000000000000000001 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (100000000000000000000018, 100000000000000000000019, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;
+		};
+		100000000000000000000018 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = dev.swiftuipocket.tinywins;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "微光";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+			};
+			name = Debug;
+		};
+		100000000000000000000019 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = dev.swiftuipocket.tinywins;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "微光";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+			};
+			name = Release;
+		};
+	};
+	rootObject = 100000000000000000000010;
+}

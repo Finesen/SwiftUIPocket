@@ -1,0 +1,66 @@
+name: Unsigned iPhone build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'App/**'
+      - 'SwiftUIPocket.xcodeproj/**'
+      - 'ci/**'
+      - '.github/workflows/ios.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.event.repository.private == false
+    runs-on: xcode-27
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Select a stable Xcode and record versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          for app in /Applications/Xcode_27.3.app /Applications/Xcode_27.2.app /Applications/Xcode.app; do
+            [[ -d "$app/Contents/Developer" ]] || continue
+            resolved="$(cd "$app" && pwd -P)"
+            case "$resolved" in *[Bb]eta*|*Candidate*|*_RC*) continue ;; esac
+            export DEVELOPER_DIR="$app/Contents/Developer"
+            break
+          done
+          : "${DEVELOPER_DIR:?No stable Xcode found}"
+          echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
+          {
+            echo '### Environment'
+            echo '```'
+            uname -m
+            xcodebuild -version
+            xcrun swiftc --version
+            xcrun --sdk iphoneos --show-sdk-version
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Build for a physical iPhone and validate the unsigned IPA
+        run: bash ci/build.sh
+
+      - name: Upload the IPA directly
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: dist/SwiftUIPocket.ipa
+          archive: false
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Smoke test on an iPhone simulator
+        timeout-minutes: 6
+        run: bash ci/simulator.sh

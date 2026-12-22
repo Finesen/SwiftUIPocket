@@ -1,0 +1,14 @@
+DerivedData/
+.build/
+dist/
+*.ipa
+*.p12
+*.mobileprovision
+*.cer
+*.p8
+.env*
+.DS_Store
+xcuserdata/
+*.xcuserstate
+.vscode/
+*.log
